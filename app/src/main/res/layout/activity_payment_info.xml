@@ -28,7 +28,8 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Оплатить Единый платежный документ можно:\n\n- Онлайн на официальном сайте Мэра Москвы mos.ru.\n- Онлайн через приложение \Госуслуги Москвы\.\n- Отсканировав QR-код.\n- Лично в отделениях банков, \Почты России\, а также с помощью банкоматов и платежных терминалов."
-            android:textSize="16sp"/>
+            android:textColor="@color/black"
+            android:textSize="16sp" />
 
     </LinearLayout>
 </ScrollView>

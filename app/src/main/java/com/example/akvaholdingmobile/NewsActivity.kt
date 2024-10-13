@@ -4,9 +4,9 @@ import android.content.Intent
 import android.os.Bundle
 import android.view.View
 import android.widget.TextView
+import androidx.activity.OnBackPressedCallback
 import androidx.appcompat.app.AppCompatActivity
 
-// Предполагаем, что у вас есть список новостей
 val newsList = listOf(
     News("пожарная безопастность", "Контент новости 1", 4),
     News("Капитальный ремонт!!", "Контент новости 2", 0, "kapital"),
@@ -28,14 +28,16 @@ val newsList = listOf(
     """.trimIndent(), 0)
 )
 
-
 class NewsActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_news)
 
+
         val backButton: View = findViewById(R.id.back_button)
-        backButton.setOnClickListener { onBackPressed() }
+        backButton.setOnClickListener {
+            finish()
+        }
 
         val newsTitles = listOf(
             R.id.news_title_1,
@@ -48,13 +50,16 @@ class NewsActivity : AppCompatActivity() {
         for ((index, titleId) in newsTitles.withIndex()) {
             val newsTitle: TextView = findViewById(titleId)
             newsTitle.setOnClickListener {
-                // Создаём Intent для перехода к NewsDetailActivity
                 val intent = Intent(this@NewsActivity, NewsDetailActivity::class.java)
-                // Передаём индекс новости в качестве дополнительного параметра
                 intent.putExtra("newsIndex", index)
                 startActivity(intent)
             }
         }
+
+        onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
+            override fun handleOnBackPressed() {
+                finish()
+            }
+        })
     }
 }
-

@@ -14,7 +14,6 @@
         android:layout_width="wrap_content"
         android:layout_height="match_parent"
         android:layout_gravity="start"
-        app:menu="@menu/activity_main_drawer"
         tools:ignore="MissingConstraints" />
     <!-- NavigationView -->
 
@@ -86,7 +85,7 @@
             android:id="@+id/news_button"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Новости"
+            android:text="Новости ЖКХ"
             android:drawableLeft="@android:drawable/ic_media_play"
             android:backgroundTint="@android:color/holo_blue_light"
             android:textColor="@android:color/white"

@@ -28,7 +28,8 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Уважаемый житель!\n\nООО \Аква-холдинг\ в постоянном режиме направляет в суды города Москвы исковые заявления и заявления о взыскании задолженности за жилищно-коммунальные услуги...\n\n[Полный текст]"
-        android:textSize="16sp"/>
+            android:textColor="@color/black"
+            android:textSize="16sp" />
 
         <!-- Кнопка "Назад" -->
 
