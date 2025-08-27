@@ -1,3 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
@@ -8,6 +9,7 @@
     <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
     <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
     <uses-permission android:name="android.permission.CAMERA" />
+    <uses-permission android:name="android.permission.INTERNET" />
 
     <application
         android:allowBackup="true"
@@ -19,12 +21,13 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.AkvaholdingMobile"
-        tools:targetApi="31">
+        tools:targetApi="31"
+        android:forceDarkAllowed="false">
         <activity
-            android:name=".SecondActivity"
+            android:name="com.akva.akvaholdingmobile.SecondActivity"
             android:exported="false" />
         <activity
-            android:name=".MainActivity"
+            android:name="com.akva.akvaholdingmobile.MainActivity"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -34,18 +37,33 @@
         <activity
             android:name=".NewsActivity" />
         <activity
-            android:name=".AboutCompanyActivity" />
+            android:name="com.akva.akvaholdingmobile.AboutCompanyActivity" />
         <activity
-            android:name=".PaymentInfoActivity" />
+            android:name="com.akva.akvaholdingmobile.PaymentInfoActivity" />
         <activity
-            android:name=".QuestionsActivity" />
+            android:name="com.akva.akvaholdingmobile.QuestionsActivity" />
         <activity
-            android:name=".InformationActivity" />
+            android:name="com.akva.akvaholdingmobile.InformationActivity" />
         <activity
             android:name=".NewsDetailActivity" />
+        <activity
+            android:name=".ParkingActivity" />
+
+        <!-- Добавляем FileProvider для доступа к изображениям -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
+
         <meta-data
             android:name="preloaded_fonts"
             android:resource="@array/preloaded_fonts" />
+
     </application>
 
 </manifest>

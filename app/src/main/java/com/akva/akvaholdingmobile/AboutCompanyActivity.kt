@@ -1,10 +1,9 @@
-package com.example.akvaholdingmobile
+package com.akva.akvaholdingmobile
 
-import android.annotation.SuppressLint
 import android.os.Bundle
-import android.widget.Button
 import android.widget.ImageView
 import androidx.appcompat.app.AppCompatActivity
+import com.akva.akvaholdingmobile.R
 
 @Suppress("DEPRECATION")
 class AboutCompanyActivity : AppCompatActivity() {

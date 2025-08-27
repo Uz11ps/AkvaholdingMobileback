@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+
+    <!-- Белый фон -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M0,0 h24 v24 h-24 z" />
+
+    <!-- Основная часть камеры -->
+    <path
+        android:fillColor="#FF000000"
+        android:pathData="
+            M5,7
+            h14
+            c1.1,0,2,0.9,2,2
+            v9
+            c0,1.1,-0.9,2,-2,2
+            h-14
+            c-1.1,0,-2,-0.9,-2,-2
+            v-9
+            c0,-1.1,0.9,-2,2,-2
+            z" />
+
+    <!-- Верхние выступы камеры -->
+    <path
+        android:fillColor="#FF000000"
+        android:pathData="
+            M7.5,7
+            v-1.5
+            h3
+            v-1
+            h3
+            v1
+            h3
+            v1.5
+            z" />
+
+    <!-- Разделительная линия -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="
+            M3,9.5
+            h18
+            v0.5
+            h-18
+            z" />
+
+    <!-- Внешний круг объектива -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="
+            M12,14.5
+            c2.5,0,4.5,-2,4.5,-4.5
+            s-2,-4.5,-4.5,-4.5
+            s-4.5,2,-4.5,4.5
+            s2,4.5,4.5,4.5
+            z" />
+
+    <!-- Средний круг объектива -->
+    <path
+        android:fillColor="#FF000000"
+        android:pathData="
+            M12,13.5
+            c1.93,0,3.5,-1.57,3.5,-3.5
+            s-1.57,-3.5,-3.5,-3.5
+            s-3.5,1.57,-3.5,3.5
+            s1.57,3.5,3.5,3.5
+            z" />
+
+    <!-- Внутренний круг объектива -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="
+            M12,12
+            c1.1,0,2,-0.9,2,-2
+            s-0.9,-2,-2,-2
+            s-2,0.9,-2,2
+            s0.9,2,2,2
+            z" />
+</vector>

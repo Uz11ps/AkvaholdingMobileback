@@ -1,170 +1,181 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout
+<androidx.core.widget.NestedScrollView
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
-    android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".MainActivity">
+    android:fillViewport="true">
 
-    <!-- NavigationView -->
-    <com.google.android.material.navigation.NavigationView
-        android:id="@+id/nav_view"
-        android:layout_width="wrap_content"
-        android:layout_height="match_parent"
-        android:layout_gravity="start"
-        tools:ignore="MissingConstraints" />
-    <!-- NavigationView -->
-
-    <!-- Top Contact Information -->
-    <TextView
-        android:id="@+id/contact_info"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="+8(495)6585756"
-        android:textSize="18sp"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        android:paddingTop="8dp"
-        />
-
-
-    <!-- Company Name -->
-    <TextView
-        android:id="@+id/company_name"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="ООО Аква-холдинг"
-        android:textSize="24sp"
-        app:layout_constraintTop_toBottomOf="@id/contact_info"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        android:paddingTop="8dp"
-        android:textStyle="bold"/>
-
-    <!-- Logo -->
-    <ImageView
-        android:id="@+id/company_logo"
-        android:layout_width="120dp"
-        android:layout_height="80dp"
-        android:src="@drawable/ic_company_logo"
-    app:layout_constraintTop_toBottomOf="@id/company_name"
-    app:layout_constraintStart_toStartOf="parent"
-    app:layout_constraintEnd_toEndOf="parent"
-    android:scaleType="fitCenter"
-    android:paddingTop="8dp"/>
-
-    <!-- Create Application Button -->
-    <Button
-        android:id="@+id/create_application"
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/main"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Создать заявку"
-        app:layout_constraintTop_toBottomOf="@id/company_logo"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        android:layout_marginTop="16dp"
-        android:backgroundTint="@android:color/holo_blue_light"
-        android:textColor="@android:color/white"
-        android:padding="12dp"/>
+        android:padding="12dp"
+        tools:context="com.akva.akvaholdingmobile.MainActivity">
 
-    <!-- Navigation Buttons -->
-    <LinearLayout
-        android:id="@+id/navigation_buttons"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="vertical"
-        app:layout_constraintTop_toBottomOf="@id/create_application"
-        android:layout_marginTop="16dp"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent">
-
-        <Button
-            android:id="@+id/news_button"
-            android:layout_width="match_parent"
+        <!-- Emergency Contact Information -->
+        <TextView
+            android:id="@+id/emergency_contact"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:text="Новости ЖКХ"
-            android:drawableLeft="@android:drawable/ic_media_play"
-            android:backgroundTint="@android:color/holo_blue_light"
-            android:textColor="@android:color/white"
-            android:padding="12dp"/>
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:padding="8dp"
+            android:text="При аварии звонить:\n 8-495-539-53-53 круглосуточно"
+            android:textAlignment="center"
+            android:textColor="#D32F2F"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
 
-        <Button
-            android:id="@+id/about_button"
-            android:layout_width="match_parent"
+        <!-- Company Name -->
+        <TextView
+            android:id="@+id/company_name"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:text="О компании"
-            android:drawableLeft="@android:drawable/ic_menu_info_details"
-            android:backgroundTint="@android:color/holo_blue_light"
-            android:textColor="@android:color/white"
-            android:padding="12dp"
-            android:layout_marginTop="8dp"/>
+            android:layout_marginTop="8dp"
+            android:gravity="center"
+            android:text="ООО «Аква-холдинг»"
+            android:textAlignment="center"
+            android:textSize="22sp"
+            android:textStyle="bold"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/emergency_contact" />
 
-        <Button
-            android:id="@+id/payment_button"
-            android:layout_width="match_parent"
+        <!-- Contact Information with Phone Icon -->
+        <LinearLayout
+            android:id="@+id/contact_container"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Как оплатить"
-            android:drawableLeft="@android:drawable/ic_menu_add"
-            android:backgroundTint="@android:color/holo_blue_light"
-            android:textColor="@android:color/white"
-            android:padding="12dp"
-            android:layout_marginTop="8dp"/>
+            android:layout_marginTop="8dp"
+            android:gravity="center"
+            android:orientation="horizontal"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/company_name">
 
-        <Button
-            android:id="@+id/questions_button"
-            android:layout_width="match_parent"
+            <ImageView
+                android:id="@+id/phone_icon"
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:layout_marginEnd="8dp"
+                android:contentDescription="Телефон"
+                android:src="@drawable/ic_phone"
+                app:tint="#1976D2" />
+
+            <TextView
+                android:id="@+id/contact_info"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:clickable="true"
+                android:focusable="true"
+                android:padding="4dp"
+                android:text="8-495-658-57-56"
+                android:textColor="#1976D2"
+                android:textSize="18sp" />
+        </LinearLayout>
+
+        <!-- Logo -->
+        <ImageView
+            android:id="@+id/company_logo"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:text="Вопросы"
-            android:drawableLeft="@android:drawable/ic_dialog_email"
-            android:backgroundTint="@android:color/holo_blue_light"
-            android:textColor="@android:color/white"
-            android:padding="12dp"
-            android:layout_marginTop="8dp"/>
+            android:layout_marginTop="8dp"
+            android:adjustViewBounds="true"
+            android:maxHeight="100dp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_company_logo"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/contact_container" />
 
+        <!-- Create Application Button -->
         <Button
-            android:id="@+id/info_button"
-            android:layout_width="match_parent"
+            android:id="@+id/create_application"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:text="Информация"
-            android:drawableLeft="@android:drawable/ic_menu_info_details"
+            android:layout_marginStart="8dp"
+            android:layout_marginTop="16dp"
+            android:layout_marginEnd="8dp"
             android:backgroundTint="@android:color/holo_blue_light"
+            android:text="Создать обращение"
             android:textColor="@android:color/white"
-            android:padding="12dp"
-            android:layout_marginTop="8dp"/>
+            android:textSize="16sp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/company_logo" />
 
-    </LinearLayout>
+        <!-- Navigation Buttons in a vertical layout -->
+        <LinearLayout
+            android:id="@+id/navigation_buttons"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:orientation="vertical"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/create_application">
 
-    <!-- Citizen Reception Information -->
-    <TextView
-        android:id="@+id/reception_info"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:paddingTop="16dp"
-        android:text="ПРИЕМ ГРАЖДАН\nвторник, среда, четверг: с 08:00 до 17:00,\nперерыв 12:00-12:45"
-        android:textAlignment="center"
-        android:autoSizeTextType="uniform"
-        android:autoSizeMinTextSize="12sp"
-        android:autoSizeMaxTextSize="16sp"
-        android:autoSizeStepGranularity="2sp"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/navigation_buttons" />
+            <Button
+                android:id="@+id/about_button"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="4dp"
+                android:backgroundTint="@android:color/holo_blue_light"
+                android:drawableStart="@android:drawable/ic_menu_info_details"
+                android:drawablePadding="8dp"
+                android:text="О компании"
+                android:textColor="@android:color/white"
+                android:textSize="16sp" />
 
+            <Button
+                android:id="@+id/payment_button"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginVertical="4dp"
+                android:backgroundTint="@android:color/holo_blue_light"
+                android:drawableStart="@android:drawable/ic_menu_add"
+                android:drawablePadding="8dp"
+                android:text="Как оплатить"
+                android:textColor="@android:color/white"
+                android:textSize="16sp" />
 
-    <!-- Email for Document Submission -->
-    <TextView
-        android:id="@+id/email_info"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Электронная почта для подачи документов по водосчетчикам: aqua-holding@rambler.ru"
-        app:layout_constraintTop_toBottomOf="@id/reception_info"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        android:paddingTop="8dp"
-        android:textAlignment="center"
-        android:textSize="14sp"/>
+            <Button
+                android:id="@+id/questions_button"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:backgroundTint="@android:color/holo_blue_light"
+                android:drawableStart="@android:drawable/ic_dialog_email"
+                android:drawablePadding="8dp"
+                android:text="Вопросы"
+                android:textColor="@android:color/white"
+                android:textSize="16sp" />
+        </LinearLayout>
 
-</androidx.constraintlayout.widget.ConstraintLayout>
+        <!-- Combined Information Block with condensed text -->
+        <TextView
+            android:id="@+id/combined_info"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:background="#F5F5F5"
+            android:gravity="center"
+            android:lineSpacingMultiplier="1.1"
+            android:padding="8dp"
+            android:text="Обращения обрабатываются в рабочее время:\nПн, Вт, Ср, Чт: с 08:00 до 17:00\nПятница: 08:00 до 12:00\n\nПРИЕМ ГРАЖДАН\nВт, Ср, Чт: с 08:00 до 17:00,\nперерыв 12:00-12:45\nпо адресу: Новочеркасский б-р д 43"
+            android:textAlignment="center"
+            android:textSize="14sp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/navigation_buttons"
+            app:layout_constraintBottom_toBottomOf="parent"
+            android:layout_marginBottom="16dp" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</androidx.core.widget.NestedScrollView>

@@ -1,4 +1,4 @@
-package com.example.akvaholdingmobile
+package com.akva.akvaholdingmobile
 
 import org.junit.Test
 

@@ -1,16 +1,18 @@
-package com.example.akvaholdingmobile
+package com.akva.akvaholdingmobile
 
 import android.content.Intent
 import android.net.Uri
+import android.os.Build
 import android.os.Bundle
-import android.view.Menu
 import android.view.MenuItem
 import android.widget.Button
 import android.widget.TextView
 import androidx.appcompat.app.ActionBar
 import androidx.appcompat.app.AppCompatActivity
+import androidx.appcompat.app.AppCompatDelegate
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import com.akva.akvaholdingmobile.R
 import com.google.android.material.navigation.NavigationView
 
 class MainActivity : AppCompatActivity() {
@@ -20,6 +22,14 @@ class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
+
+        AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO)
+
+        setContentView(R.layout.activity_main)
+
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO)
+        }
 
         // Настройка виджета для обработки системных полос
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { view, insets ->
@@ -35,12 +45,7 @@ class MainActivity : AppCompatActivity() {
             startActivity(intent)
         }
 
-        // Настройка кнопки для новостей
-        val newsButton: Button = findViewById(R.id.news_button)
-        newsButton.setOnClickListener {
-            val intent = Intent(this, NewsActivity::class.java)
-            startActivity(intent)
-        }
+
 
         // Настройка кнопки для информации о компании
         val aboutCompanyButton: Button = findViewById(R.id.about_button)
@@ -63,12 +68,7 @@ class MainActivity : AppCompatActivity() {
             startActivity(intent)
         }
 
-        // Настройка кнопки для информации
-        val informationButton: Button = findViewById(R.id.info_button)
-        informationButton.setOnClickListener {
-            val intent = Intent(this, InformationActivity::class.java)
-            startActivity(intent)
-        }
+
 
         // Настройка TextView для телефона
         val phoneTextView: TextView = findViewById(R.id.contact_info)
@@ -78,13 +78,26 @@ class MainActivity : AppCompatActivity() {
             intent.data = Uri.parse("tel:$phoneNumber")
             startActivity(intent)
         }
+        val emergencyPhoneTextView: TextView = findViewById(R.id.emergency_contact)
+        emergencyPhoneTextView.setOnClickListener {
+            // Extract just the phone number from the text
+            val phoneNumber = "8-495-539-53-53"
+            val intent = Intent(Intent.ACTION_DIAL)
+            intent.data = Uri.parse("tel:$phoneNumber")
+            startActivity(intent)
+        }
+
+
 
         // Настройка ActionBar
         val actionBar: ActionBar? = supportActionBar
         actionBar?.setDisplayShowTitleEnabled(false)
         actionBar?.setDisplayHomeAsUpEnabled(true)
         actionBar?.setHomeAsUpIndicator(R.drawable.ic_burger)
+
+
     }
+
 
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {

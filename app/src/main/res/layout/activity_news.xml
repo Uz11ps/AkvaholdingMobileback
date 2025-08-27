@@ -5,64 +5,57 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent">
 
-    <!-- Toolbar with title and wavy graphic -->
-    <ImageView
-        android:id="@+id/back_button"
-        android:layout_width="40dp"
-        android:layout_height="40dp"
-        android:layout_marginStart="16dp"
-        android:layout_marginTop="16dp"
-        android:src="@drawable/arrow"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        />
-
-    <!-- Tabs below the toolbar -->
+    <!-- Toolbar с заголовком и стрелкой назад -->
     <androidx.appcompat.widget.Toolbar
         android:id="@+id/toolbar"
         android:layout_width="match_parent"
-        android:layout_height="200dp"
-        android:layout_marginTop="60dp"
+        android:layout_height="wrap_content"
         android:background="@android:color/white"
         android:elevation="4dp"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.0"
+        app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent">
+        app:layout_constraintEnd_toEndOf="parent"
+        android:paddingTop="16dp"
+        android:paddingBottom="16dp">
 
-
-        <!-- Title text -->
-        <TextView
-            android:id="@+id/textViewTitle"
-            android:layout_width="wrap_content"
+        <!-- Горизонтальный контейнер для текста и стрелки назад -->
+        <LinearLayout
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_gravity="center"
-            android:layout_marginTop="16dp"
-            android:text="НОВОСТИ"
-            android:textColor="#000000"
-            android:textSize="24sp" />
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
 
-        <!-- Wavy line graphic -->
-        <ImageView
-            android:id="@+id/imageView"
-            android:layout_width="250dp"
-            android:layout_height="150dp"
-            android:layout_gravity="bottom|center_horizontal"
-            android:scaleType="fitXY"
-            android:src="@drawable/viv3" />
+            <!-- Стрелка назад -->
+            <ImageView
+                android:id="@+id/back_button"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:layout_marginStart="16dp"
+                android:src="@drawable/arrow" />
+
+            <!-- Текст заголовка -->
+            <TextView
+                android:id="@+id/textViewTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:text="НОВОСТИ"
+                android:textColor="#000000"
+                android:textSize="24sp"
+                android:gravity="center_vertical" />
+        </LinearLayout>
     </androidx.appcompat.widget.Toolbar>
 
-    <!-- Content Section for News -->
+    <!-- Вкладки под Toolbar -->
     <LinearLayout
         android:id="@+id/tabs"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:background="#FFFFFF"
         android:orientation="horizontal"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.0"
+        app:layout_constraintTop_toBottomOf="@id/toolbar"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/toolbar">
+        app:layout_constraintEnd_toEndOf="parent">
 
         <TextView
             android:id="@+id/tab_zhkh"
@@ -76,117 +69,97 @@
             android:textColor="#000000"
             android:textSize="18sp"
             android:textStyle="bold" />
-
-        <TextView
-            android:id="@+id/tab_company"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:background="?android:attr/selectableItemBackground"
-            android:gravity="center"
-            android:padding="16dp"
-            android:text="НОВОСТИ КОМПАНИИ"
-            android:textColor="#000000"
-            android:textSize="18sp" />
     </LinearLayout>
 
+    <!-- ScrollView для содержимого новостей -->
     <ScrollView
         android:layout_width="match_parent"
         android:layout_height="0dp"
+        android:layout_marginTop="8dp"
         app:layout_constraintTop_toBottomOf="@id/tabs"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintBottom_toBottomOf="parent"
-        android:layout_marginTop="8dp">
+        app:layout_constraintBottom_toBottomOf="parent">
 
         <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="vertical"
+            android:layout_height="match_parent"
+            android:orientation="horizontal"
             android:padding="16dp"
             android:background="@drawable/gradient_background">
 
-            <!-- Example news items -->
-            <!-- Новая новость -->
-            <TextView
-                android:id="@+id/news_title_1"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Ознакомьтесь с правилами Пожарной безопасности !!!"
-                android:textSize="20sp"
-                android:textStyle="bold" />
+            <!-- Первый блок новостей (Новости Компании) -->
 
-            <TextView
-                android:id="@+id/news_date_1"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="26.02.2024"
-                android:textSize="16sp" />
+            <!-- Черный разделитель -->
 
-            <!-- Other news items... (same pattern) -->
-            <!-- Example of additional news items -->
-            <TextView
-                android:id="@+id/news_title_2"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Капитальный ремонт!!"
-                android:textSize="20sp"
-                android:textStyle="bold" />
-
-            <TextView
-                android:id="@+id/news_date_2"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="09.02.2024"
-                android:textSize="16sp" />
+            <!-- Второй блок новостей (Новости ЖКХ) -->
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="600dp"
+                android:orientation="vertical"
+                android:layout_weight="1">
 
 
-            <TextView
-                android:id="@+id/news_title_3"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="ПРЕДУПРЕЖДЕНИЕ! СНЕГОПАД!"
-                android:textSize="20sp"
-                android:textStyle="bold"/>
-            <TextView
-                android:id="@+id/news_date_3"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="19.01.2024"
-                android:textSize="16sp"/>
+                <TextView
+                    android:id="@+id/news_title_6"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Срок эксплуатации лифтов будут продлевать по результатам технического освидетельствования"
+                    android:textSize="20sp"
+                    android:textStyle="bold" />
 
+                <TextView
+                    android:id="@+id/news_date_6"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="11.10.2024"
+                    android:textSize="16sp" />
 
-            <TextView
-                android:id="@+id/news_title_4"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Новые ставки и тарифы на жилищно-коммунальные услуги для населения с 01.01.2024г."
-                android:textSize="20sp"
-                android:textStyle="bold"/>
-            <TextView
-                android:id="@+id/news_date_4"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="21.12.2023"
-                android:textSize="16sp"/>
+                <TextView
+                    android:id="@+id/news_title_7"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Определены регионы с наименьшей долей расходов на жилищно-коммунальные услуги"
+                    android:textSize="20sp"
+                    android:textStyle="bold" />
 
+                <TextView
+                    android:id="@+id/news_date_7"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="16.09.2024"
+                    android:textSize="16sp" />
 
-            <TextView
-                android:id="@+id/news_title_5"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="УВЕДОМЛЕНИЕ о внесении изменений в постановление Правительства Москвы № 354 от 06.05.2011г."
-                android:textSize="20sp"
-                android:textStyle="bold"/>
-            <TextView
-                android:id="@+id/news_date_5"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="14.11.2023"
-                android:textSize="16sp"/>
+                <TextView
+                    android:id="@+id/news_title_8"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Суд запретил ругаться в групповых чатах домов"
+                    android:textSize="20sp"
+                    android:textStyle="bold" />
 
-            <!-- Repeat for other news items -->
+                <TextView
+                    android:id="@+id/news_date_8"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="03.07.2024"
+                    android:textSize="16sp" />
+
+                <TextView
+                    android:id="@+id/news_title_9"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Новый порядок определения минимального перечня благоустроенной территории."
+                    android:textSize="20sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/news_date_9"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="25.06.2024"
+                    android:textSize="16sp" />
+            </LinearLayout>
         </LinearLayout>
     </ScrollView>
-
 </androidx.constraintlayout.widget.ConstraintLayout>

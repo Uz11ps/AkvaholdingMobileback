@@ -12,26 +12,41 @@
         android:padding="16dp"
         android:background="@drawable/gradient_background">
 
-        <ImageView
-            android:id="@+id/back_button"
-            android:layout_width="40dp"
-            android:layout_height="40dp"
-            android:layout_marginStart="16dp"
-            android:layout_marginTop="16dp"
-            android:src="@drawable/arrow"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent" />
+        <!-- Горизонтальный Layout для выравнивания стрелки и текста -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginBottom="10dp">
+
+            <ImageView
+                android:id="@+id/back_button"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:layout_marginStart="16dp"
+                android:src="@drawable/arrow" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="16dp"
+                android:text="Уважаемый житель!"
+                android:textColor="@color/black"
+                android:textSize="24sp"
+                android:textStyle="bold" />
+
+        </LinearLayout>
 
         <!-- Текст информации о взыскании задолженности -->
         <TextView
             android:id="@+id/information_text"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Уважаемый житель!\n\nООО \Аква-холдинг\ в постоянном режиме направляет в суды города Москвы исковые заявления и заявления о взыскании задолженности за жилищно-коммунальные услуги...\n\n[Полный текст]"
+            android:layout_marginTop="10dp"
+            android:text="ООО \Аква-холдинг\ в постоянном режиме направляет в суды города Москвы исковые заявления и заявления о взыскании задолженности за жилищно-коммунальные услуги...\n\nПриём населения по вопросам задолженности осуществляется по адресу: г.Москва, Новочеркасский бульвар, д.43  ПРИЕМНЫЕ ДНИ: вторник, среда, четверг с 08:00 до 17:00, обед с 12:00 до 12:45  При себе обязательно иметь следующие документы:  1) Справка о финансовом состоянии лицевого счета; 2) Единый жилижный документ  Данные документы выдаются в МФЦ района Марьино по адресу: ул. Люблинская, д.100 (метро Марьино)."
             android:textColor="@color/black"
             android:textSize="16sp" />
-
-        <!-- Кнопка "Назад" -->
 
     </LinearLayout>
 </ScrollView>

@@ -22,4 +22,7 @@
     <string name="PatronymicHint">Введите ваше отчество</string>
     <string name="PhoneHint">Введите номер телефона</string>
     <string name="AddressHint">Введите адрес</string>
+    <string name="description_of_lift_image">Описание изображения лифа</string>
+    <string name="open_answer">Открыть ответ</string>
+    <string name="close_answer">Закрыть ответ</string>
 </resources>
